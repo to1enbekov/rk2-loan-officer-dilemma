@@ -1,0 +1,20 @@
+name: lint-test-build
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install -r requirements-runtime.txt pytest==9.0.2 httpx==0.28.1 ruff==0.17.7
+      - run: ruff check creditlab tests scripts
+      - run: pytest -q
+      - run: docker build -t loan-officer:${{ github.sha }} .
+      - run: |
+          docker run -d --name credit -p 8000:8000 loan-officer:${{ github.sha }}
+          for i in $(seq 1 20); do curl --fail http://localhost:8000/health && break || sleep 2; done
+          curl --fail http://localhost:8000/health
+          docker rm -f credit

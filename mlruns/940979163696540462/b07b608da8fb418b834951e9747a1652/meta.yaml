@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/knt/Documents/Codex/2026-12-12/clt/outputs/loan_officer_project/mlruns/940979163696540462/b07b608da8fb418b834951e9747a1652/artifacts
+end_time: 1797068067144
+entry_point_name: ''
+experiment_id: '940979163696540462'
+lifecycle_stage: active
+run_id: b07b608da8fb418b834951e9747a1652
+run_name: seed-55
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797068067031
+status: 3
+tags: []
+user_id: knt

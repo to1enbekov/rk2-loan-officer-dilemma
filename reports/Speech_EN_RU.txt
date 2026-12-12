@@ -1,0 +1,27 @@
+ENGLISH OPENING STATEMENT
+
+My project is The Loan Officer's Dilemma. My thesis is: removing the gender column does not remove gender. I tested this thesis on the public German Credit benchmark, while treating its historical labels as imperfect evidence rather than objective truth.
+
+I removed the entire combined personal-status and sex field. However, recorded sex could still be predicted from the remaining features with cross-validated AUC of about 0.69. Housing alone also carried some group information. This supports the thesis that removing an explicit column does not remove all correlated information. It does not, by itself, prove discrimination.
+
+For unsupervised learning, I compared KMeans and Gaussian mixtures, using three cluster-selection criteria, and examined PCA and t-SNE. KMeans was stable, but its silhouette was low. A single Gaussian null model produced a much higher silhouette without any true classes. That is why I describe the clusters as exploratory segments, not natural types of people.
+
+I then trained a conditional VAE and a conditional GAN over five seeds, and compared minority augmentation with SMOTENC. The real-only AUC was 0.754. VAE augmentation reached 0.759, while GAN augmentation reached 0.737. The VAE improvement was small and its training-seed interval included zero. I therefore cannot claim a reliable improvement beyond this fixed split. Increasing beta reduced latent information and worsened reconstruction. Both generators passed a gross mode-collapse check, but this does not prove complete coverage or privacy.
+
+For fairness, I measured demographic parity and equalized odds with bootstrap intervals and examined sex-by-age intersections. Full reweighing improved demographic parity but worsened equalized odds on the test set. My validation rule selected no correction, so I retained the baseline in the demo. The small group samples prevent strong fairness conclusions.
+
+Finally, I packaged a validated FastAPI service in Docker, added tests, CI configuration, MLflow tracking and drift monitoring. A PSI or KS alert triggers investigation, not automatic retraining. My strongest conclusion is that fairness requires evidence about information, errors and uncertainty. This is an educational prototype, not a system I would approve for real lending. AI assistance in the implementation and writing is disclosed in the repository.
+
+РУССКАЯ ВЕРСИЯ
+
+Мой проект называется «Дилемма кредитного инспектора». Главный тезис: удаление колонки с полом не удаляет всю информацию о поле. Я проверяю его на открытом German Credit и учитываю, что исторические метки не являются объективной истиной о человеке.
+
+Я исключил всё объединённое поле «семейное положение и пол». При этом остальные признаки позволяют предсказывать записанный пол с AUC около 0.69. Даже жилищный статус содержит некоторую групповую информацию. Это поддерживает тезис о сохранении прокси-признаков, но само по себе не доказывает дискриминацию скоринга.
+
+В первой части я сравнил KMeans и Gaussian Mixture, выбрал число кластеров по трём критериям и использовал PCA и t-SNE. KMeans оказался устойчивым, но silhouette был низким. Контрольная выборка из одного вытянутого нормального распределения дала гораздо более высокий silhouette, хотя настоящих классов в ней нет. Поэтому я интерпретирую кластеры как исследовательские сегменты, а не как естественные типы заёмщиков.
+
+Далее я обучил условные VAE и GAN на пяти seeds и сравнил добавление синтетических примеров плохого кредитного класса со SMOTENC. Базовый AUC составил 0.754, с VAE — 0.759, с GAN — 0.737. Улучшение VAE небольшое: интервал по случайным инициализациям включает ноль. Поэтому доказанного общего преимущества я не заявляю. Увеличение beta уменьшило информацию в латентном коде и ухудшило реконструкцию. Генераторы прошли проверку грубого mode collapse, но это не гарантирует приватность или полноту распределения.
+
+Для справедливости я оценил demographic parity и equalized odds с bootstrap-интервалами, а также пересечения пола и возраста. Полное перевзвешивание улучшило demographic parity, но ухудшило equalized odds на тесте. Критерий на validation выбрал нулевую коррекцию, поэтому в демо оставлена базовая модель. Маленькие подгруппы не позволяют делать сильные выводы о справедливости.
+
+В завершение я упаковал FastAPI в Docker, добавил тесты, конфигурацию CI, MLflow и контроль дрейфа. Сигнал PSI или KS означает необходимость расследования, а не автоматического переобучения. Главный вывод: справедливость требует проверки информации, ошибок и неопределённости. Это учебный прототип, который я не считаю готовым для реального кредитования. Использование ИИ при подготовке кода и текста раскрыто в репозитории.

@@ -1,0 +1,17 @@
+{
+  "n": 1000,
+  "features_raw_model": 19,
+  "encoded_dim": 57,
+  "train": 600,
+  "validation": 200,
+  "test": 200,
+  "good": 700,
+  "bad": 300,
+  "sex_counts": {
+    "male": 690,
+    "female": 310
+  },
+  "missing": 0,
+  "duplicates": 0,
+  "sha256": "b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871"
+}

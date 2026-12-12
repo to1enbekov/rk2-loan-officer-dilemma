@@ -1,0 +1,22 @@
+{
+  "probability_good_credit_label": 0.9543961515236561,
+  "predicted_good_label": true,
+  "threshold": 0.5,
+  "model_version": "rk2-v1",
+  "review_required": true,
+  "explanation": [
+    {
+      "feature": "installment",
+      "log_odds_contribution": -1.1343874966750325
+    },
+    {
+      "feature": "checking_A11",
+      "log_odds_contribution": -0.8586597023781531
+    },
+    {
+      "feature": "foreign_worker_A201",
+      "log_odds_contribution": -0.809856265062818
+    }
+  ],
+  "notice": "Historical German Credit label, not a calibrated default probability or a lending decision."
+}

@@ -1,0 +1,30 @@
+{
+  "date_local": "2026-12-12",
+  "timezone": "Asia/Qyzylorda",
+  "experiment": "PASS: full training pipeline executed, five seeds, 137.7 seconds in recorded run",
+  "notebook": "PASS: 15 cells, 7 code cells executed, no error outputs",
+  "pytest": "PASS: 14 tests",
+  "ruff": "PASS: creditlab, tests and scripts",
+  "pdf_pages": {
+    "report": 8,
+    "model_card": 1,
+    "defense_guide": 5
+  },
+  "pdf_visual_review": "PASS: all 14 rendered pages inspected; no clipping or overlap",
+  "docker_build": "PASS: loan-officer-rk2:final",
+  "docker_image_id": "sha256:767f16feb7c996042a7a5a1ceec790faf20664a92db1ba54e74c7ee2772fb75c",
+  "container_api": {
+    "health": 200,
+    "valid_predict": 200,
+    "sensitive_extra_field": 422,
+    "demo_form": 200
+  },
+  "browser_form": "PASS: Playwright submitted example; score 0.8882405461434199 and review_required=true displayed",
+  "github_actions": "Configured; remote run not yet observed",
+  "known_experiment_failures": {
+    "gmm_grid_nonconverged": 4,
+    "gmm_bootstrap_nonconverged": 2,
+    "interpretation": "Retained and disclosed in report; GMM is unstable and not the scoring model."
+  },
+  "browser_console": "Only missing favicon (404); no functional form errors"
+}

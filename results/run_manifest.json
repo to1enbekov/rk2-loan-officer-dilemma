@@ -1,0 +1,21 @@
+{
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "betas": [
+    0.01,
+    0.1,
+    1.0
+  ],
+  "split_seed": 2026,
+  "python": "3.12.8",
+  "numpy": "2.3.5",
+  "torch": "2.9.1+cpu",
+  "duration_seconds": 137.7,
+  "model_sha256": "3ca2bdb99a587ff5fe405f7538b832e1cd3dfdf1248c4a260bb55a3262c7c5be",
+  "scope": "fixed split; seed SD measures training randomness, not population generalization"
+}
