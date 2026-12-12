@@ -280,7 +280,7 @@ def report():
     flow += [
         T(rows, [120, 100, 100, 105, WIDTH - 425]),
         P(
-            "TSTR = train only on 600 generated rows with the training label balance, test on 200 real held-out rows. Augmentation adds 240 synthetic bad-label rows to balance the 420 good / 180 bad training examples. SMOTENC (five neighbours) is the mixed categorical/numeric SMOTE comparator [4]. All downstream classifiers use the same logistic specification and fixed 0.5 threshold.",
+            "TSTR = train only on 600 generated rows with the training label balance, test on 200 real held-out rows. Augmentation adds 240 synthetic bad-label rows to balance the 420 good / 180 bad training examples. SMOTENC (five neighbours) is the mixed categorical/numeric SMOTE comparator [4]. All downstream classifiers use the same logistic specification and fixed 0.5 threshold. UCI cost = 5 x P(approve bad) + P(reject good).",
             "S",
         ),
         P(
@@ -381,7 +381,8 @@ def report():
     dd = read("drift")
     rows = [["Feature / scenario", "PSI", "KS statistic", "KS p-value"]]
     for (feature, scenario), s in dd.groupby(["feature", "scenario"]):
-        rows.append([feature + " / " + scenario.replace("_", " "), ms(s.psi), ms(s.ks_stat), ms(s.ks_p, 4)])
+        p_text = f"{s.ks_p.mean():.1e} +/- {s.ks_p.std(ddof=1):.1e}"
+        rows.append([feature + " / " + scenario.replace("_", " "), ms(s.psi), ms(s.ks_stat), p_text])
     flow += [
         T(rows, [205, 100, 100, WIDTH - 405]),
         P(

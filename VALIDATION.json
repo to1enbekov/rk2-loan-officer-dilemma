@@ -20,7 +20,17 @@
     "demo_form": 200
   },
   "browser_form": "PASS: Playwright submitted example; score 0.8882405461434199 and review_required=true displayed",
-  "github_actions": "Configured; remote run not yet observed",
+  "github_actions": {
+    "status": "PASS",
+    "tested_commit": "745806f9133c7f498c652361652320f5fd3b51b7",
+    "run_url": "https://github.com/to1enbekov/rk2-loan-officer-dilemma/actions/runs/48959774351",
+    "checks": [
+      "lint",
+      "14 pytest tests",
+      "Docker build",
+      "container health smoke test"
+    ]
+  },
   "known_experiment_failures": {
     "gmm_grid_nonconverged": 4,
     "gmm_bootstrap_nonconverged": 2,
