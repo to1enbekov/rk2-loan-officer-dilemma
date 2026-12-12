@@ -1,0 +1,12 @@
+* text=auto
+data/raw/* -text
+*.pdf -text
+*.joblib -text
+*.pt -text
+*.png -text
+*.csv text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
