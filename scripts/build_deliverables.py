@@ -142,6 +142,11 @@ def report():
     flow = section("Research report / Machine Learning II / SFT6540-12-Lab", "The Loan Officer's Dilemma")
     flow += [
         P("Қанатбек Нұрдос Сатжанұлы / Variant 5<br/>Instructor: Kaussylkhanova A.T. / 12 December 2026", "S"),
+        P(
+            'GitHub profile: <link href="https://github.com/to1enbekov" color="#147887">github.com/to1enbekov</link><br/>'
+            'Project repository: <link href="https://github.com/to1enbekov/rk2-loan-officer-dilemma" color="#147887">github.com/to1enbekov/rk2-loan-officer-dilemma</link>',
+            "S",
+        ),
         P("<b>Thesis:</b> Removing the gender column does not remove gender."),
         P(
             "This experiment asks whether synthetic minority records improve credit-label prediction and whether excluding an explicit sensitive field is enough to prevent group disparities. The strongest supporting evidence is that recorded sex remains predictable from the remaining features. The strongest counterpoint is that the observed baseline group gaps are small and imprecise: proxy information does not itself prove discriminatory decisions."

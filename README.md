@@ -3,6 +3,8 @@
 **Machine Learning II, RK2, variant 5**  
 Student: **Қанатбек Нұрдос Сатжанұлы**  
 Instructor: **Kaussylkhanova A.T.**  
+GitHub profile: https://github.com/to1enbekov  
+Public repository: https://github.com/to1enbekov/rk2-loan-officer-dilemma  
 Thesis: **Removing the gender column does not remove gender.**
 
 This educational research project uses the historical German Credit benchmark.
