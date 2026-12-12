@@ -1,0 +1,452 @@
+{
+  "data": {
+    "n": 1000,
+    "features_raw_model": 19,
+    "encoded_dim": 57,
+    "train": 600,
+    "validation": 200,
+    "test": 200,
+    "good": 700,
+    "bad": 300,
+    "sex_counts": {
+      "male": 690,
+      "female": 310
+    },
+    "missing": 0,
+    "duplicates": 0,
+    "sha256": "b21f3d81db8071257d5ff1deaeba1fd4303b62712e6fcc9715c7a86202cb5871"
+  },
+  "performance": [
+    {
+      "method": "real_only",
+      "auc": {
+        "mean": 0.7536904761904761,
+        "sd": 0.0
+      },
+      "accuracy": {
+        "mean": 0.74,
+        "sd": 0.0
+      },
+      "balanced_accuracy": {
+        "mean": 0.6476190476190476,
+        "sd": 0.0
+      },
+      "cost": {
+        "mean": 0.96,
+        "sd": 0.0
+      }
+    },
+    {
+      "method": "vae_tstr",
+      "auc": {
+        "mean": 0.7584285714285715,
+        "sd": 0.013379596609844998
+      },
+      "accuracy": {
+        "mean": 0.751,
+        "sd": 0.018165902124584965
+      },
+      "balanced_accuracy": {
+        "mean": 0.6964285714285715,
+        "sd": 0.02719918966379969
+      },
+      "cost": {
+        "mean": 0.7769999999999999,
+        "sd": 0.07854934754662193
+      }
+    },
+    {
+      "method": "vae_augment",
+      "auc": {
+        "mean": 0.758904761904762,
+        "sd": 0.00580618073210584
+      },
+      "accuracy": {
+        "mean": 0.739,
+        "sd": 0.004183300132670382
+      },
+      "balanced_accuracy": {
+        "mean": 0.7145238095238096,
+        "sd": 0.006151433658458951
+      },
+      "cost": {
+        "mean": 0.6769999999999999,
+        "sd": 0.030124740662784106
+      }
+    },
+    {
+      "method": "gan_tstr",
+      "auc": {
+        "mean": 0.6878095238095239,
+        "sd": 0.05531639565371116
+      },
+      "accuracy": {
+        "mean": 0.673,
+        "sd": 0.03978064856183215
+      },
+      "balanced_accuracy": {
+        "mean": 0.616904761904762,
+        "sd": 0.06244839139082435
+      },
+      "cost": {
+        "mean": 0.9549999999999998,
+        "sd": 0.18577540203159298
+      }
+    },
+    {
+      "method": "gan_augment",
+      "auc": {
+        "mean": 0.7371190476190477,
+        "sd": 0.017174945167207942
+      },
+      "accuracy": {
+        "mean": 0.7170000000000001,
+        "sd": 0.012041594578792307
+      },
+      "balanced_accuracy": {
+        "mean": 0.6854761904761906,
+        "sd": 0.010661244370113348
+      },
+      "cost": {
+        "mean": 0.755,
+        "sd": 0.033541019662496875
+      }
+    },
+    {
+      "method": "smotenc",
+      "auc": {
+        "mean": 0.7543333333333332,
+        "sd": 0.003816585716397906
+      },
+      "accuracy": {
+        "mean": 0.714,
+        "sd": 0.007416198487095669
+      },
+      "balanced_accuracy": {
+        "mean": 0.6709523809523809,
+        "sd": 0.011154958833449939
+      },
+      "cost": {
+        "mean": 0.8099999999999999,
+        "sd": 0.03278719262150998
+      }
+    }
+  ],
+  "proxy": [
+    {
+      "feature": "all_remaining_features",
+      "mean": 0.6856474988312296,
+      "sd": 0.008087854630793997
+    },
+    {
+      "feature": "housing",
+      "mean": 0.5941938081138642,
+      "sd": 0.005340087109384578
+    }
+  ],
+  "profiles": [
+    {
+      "cluster": 0,
+      "n": 357,
+      "good_rate": 0.6778711484593838,
+      "amount_median": 1995.0,
+      "duration_median": 15.0,
+      "age_median": 32.0,
+      "checking_mode": "A14",
+      "housing_mode": "A152"
+    },
+    {
+      "cluster": 1,
+      "n": 243,
+      "good_rate": 0.7325102880658436,
+      "amount_median": 3077.0,
+      "duration_median": 24.0,
+      "age_median": 35.0,
+      "checking_mode": "A14",
+      "housing_mode": "A152"
+    }
+  ],
+  "fairness": {
+    "baseline": {
+      "point": {
+        "dp_gap": 0.04628330995792429,
+        "dp_gap_signed": -0.04628330995792429,
+        "eo_gap": 0.040000000000000036,
+        "tpr_gap_signed": -0.040000000000000036,
+        "fpr_gap_signed": 0.011961722488038284
+      },
+      "ci95": {
+        "dp_gap": [
+          0.0021037868162692153,
+          0.1720839177185601
+        ],
+        "dp_gap_signed": [
+          -0.17208391771856013,
+          0.07784011220196352
+        ],
+        "eo_gap": [
+          0.019993421052631598,
+          0.301064342403628
+        ],
+        "tpr_gap_signed": [
+          -0.16921616227808892,
+          0.08660891439909296
+        ],
+        "fpr_gap_signed": [
+          -0.25667489035087715,
+          0.2635135135135135
+        ]
+      }
+    },
+    "selected_reweighting": {
+      "point": {
+        "dp_gap": 0.04628330995792429,
+        "dp_gap_signed": -0.04628330995792429,
+        "eo_gap": 0.040000000000000036,
+        "tpr_gap_signed": -0.040000000000000036,
+        "fpr_gap_signed": 0.011961722488038284
+      },
+      "ci95": {
+        "dp_gap": [
+          0.0021037868162692153,
+          0.1720839177185601
+        ],
+        "dp_gap_signed": [
+          -0.17208391771856013,
+          0.07784011220196352
+        ],
+        "eo_gap": [
+          0.019993421052631598,
+          0.301064342403628
+        ],
+        "tpr_gap_signed": [
+          -0.16921616227808892,
+          0.08660891439909296
+        ],
+        "fpr_gap_signed": [
+          -0.25667489035087715,
+          0.2635135135135135
+        ]
+      }
+    },
+    "full_reweighting": {
+      "point": {
+        "dp_gap": 0.00935016362786345,
+        "dp_gap_signed": 0.00935016362786345,
+        "eo_gap": 0.0574162679425837,
+        "tpr_gap_signed": 0.020000000000000018,
+        "fpr_gap_signed": 0.0574162679425837
+      },
+      "ci95": {
+        "dp_gap": [
+          0.0021037868162692153,
+          0.13512739597942963
+        ],
+        "dp_gap_signed": [
+          -0.11150070126227207,
+          0.12463183730715285
+        ],
+        "eo_gap": [
+          0.023016494605665967,
+          0.3055555555555555
+        ],
+        "tpr_gap_signed": [
+          -0.09363372445182833,
+          0.13098893904102157
+        ],
+        "fpr_gap_signed": [
+          -0.19652293844367016,
+          0.3009994420044639
+        ]
+      }
+    }
+  },
+  "deltas": {
+    "real_only": {
+      "auc_delta_mean": 0.0,
+      "auc_delta_sd": 0.0,
+      "training_seed_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "vae_tstr": {
+      "auc_delta_mean": 0.004738095238095319,
+      "auc_delta_sd": 0.013379596609844998,
+      "training_seed_ci95": [
+        -0.01187486818283838,
+        0.021351058659029018
+      ]
+    },
+    "vae_augment": {
+      "auc_delta_mean": 0.005214285714285838,
+      "auc_delta_sd": 0.00580618073210584,
+      "training_seed_ci95": [
+        -0.001995039867834371,
+        0.012423611296406047
+      ]
+    },
+    "gan_tstr": {
+      "auc_delta_mean": -0.0658809523809523,
+      "auc_delta_sd": 0.05531639565371116,
+      "training_seed_ci95": [
+        -0.13456532937456075,
+        0.002803424612656147
+      ]
+    },
+    "gan_augment": {
+      "auc_delta_mean": -0.01657142857142846,
+      "auc_delta_sd": 0.017174945167207942,
+      "training_seed_ci95": [
+        -0.03789693965667433,
+        0.004754082513817412
+      ]
+    },
+    "smotenc": {
+      "auc_delta_mean": 0.0006428571428571672,
+      "auc_delta_sd": 0.003816585716397906,
+      "training_seed_ci95": [
+        -0.004096059937252843,
+        0.0053817742229671775
+      ]
+    }
+  },
+  "intersections": [
+    {
+      "model": "baseline",
+      "sex": "female",
+      "age": "under35",
+      "n": 48,
+      "good_n": 31,
+      "bad_n": 17,
+      "approval_rate": 0.7708333333333334,
+      "tpr": 0.8064516129032258,
+      "fpr": 0.7058823529411765
+    },
+    {
+      "model": "baseline",
+      "sex": "female",
+      "age": "35plus",
+      "n": 14,
+      "good_n": 9,
+      "bad_n": 5,
+      "approval_rate": 0.7142857142857143,
+      "tpr": 1.0,
+      "fpr": 0.2
+    },
+    {
+      "model": "baseline",
+      "sex": "male",
+      "age": "under35",
+      "n": 61,
+      "good_n": 43,
+      "bad_n": 18,
+      "approval_rate": 0.7868852459016393,
+      "tpr": 0.8837209302325582,
+      "fpr": 0.5555555555555556
+    },
+    {
+      "model": "baseline",
+      "sex": "male",
+      "age": "35plus",
+      "n": 77,
+      "good_n": 57,
+      "bad_n": 20,
+      "approval_rate": 0.8181818181818182,
+      "tpr": 0.8947368421052632,
+      "fpr": 0.6
+    }
+  ],
+  "manifest": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "betas": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "split_seed": 2026,
+    "python": "3.12.8",
+    "numpy": "2.3.5",
+    "torch": "2.9.1+cpu",
+    "duration_seconds": 137.7,
+    "model_sha256": "3ca2bdb99a587ff5fe405f7538b832e1cd3dfdf1248c4a260bb55a3262c7c5be",
+    "scope": "fixed split; seed SD measures training randomness, not population generalization"
+  },
+  "baseline_ci": {
+    "auc": [
+      0.6843668245278647,
+      0.8242808458878834
+    ],
+    "accuracy": [
+      0.68,
+      0.805
+    ],
+    "balanced_accuracy": [
+      0.5796236297435698,
+      0.7208048208097556
+    ],
+    "cost": [
+      0.7,
+      1.225
+    ]
+  },
+  "validation": {
+    "date_local": "2026-12-12",
+    "timezone": "Asia/Qyzylorda",
+    "experiment": "PASS: full training pipeline executed, five seeds, 137.7 seconds in recorded run",
+    "notebook": "PASS: 15 cells, 7 code cells executed, no error outputs",
+    "pytest": "PASS: 17 tests (14 original + 3 defense showcase tests)",
+    "ruff": "PASS: creditlab, tests and scripts",
+    "pdf_pages": {
+      "report": 8,
+      "model_card": 1,
+      "defense_guide": 5
+    },
+    "pdf_visual_review": "PASS: all 14 rendered pages inspected; no clipping or overlap",
+    "docker_build": "PASS: loan-officer-rk2:final",
+    "docker_image_id": "sha256:767f16feb7c996042a7a5a1ceec790faf20664a92db1ba54e74c7ee2772fb75c",
+    "container_api": {
+      "health": 200,
+      "valid_predict": 200,
+      "sensitive_extra_field": 422,
+      "demo_form": 200
+    },
+    "browser_form": "PASS: Playwright submitted example; score 0.8882405461434199 and review_required=true displayed",
+    "github_actions": {
+      "status": "PASS",
+      "tested_commit": "745806f9133c7f498c652361652320f5fd3b51b7",
+      "run_url": "https://github.com/to1enbekov/rk2-loan-officer-dilemma/actions/runs/48959774351",
+      "checks": [
+        "lint",
+        "14 pytest tests",
+        "Docker build",
+        "container health smoke test"
+      ]
+    },
+    "known_experiment_failures": {
+      "gmm_grid_nonconverged": 4,
+      "gmm_bootstrap_nonconverged": 2,
+      "interpretation": "Retained and disclosed in report; GMM is unstable and not the scoring model."
+    },
+    "browser_console": "Only missing favicon (404); no functional form errors",
+    "defense_showcase": {
+      "path": "/defense/",
+      "checks": [
+        "live prediction displayed 0.888",
+        "invalid negative amount returned 422",
+        "seed-11 drift reproduced recorded CSV",
+        "live health displayed",
+        "19 local material links returned 200",
+        "one-click launcher readiness path passed"
+      ],
+      "changed_scientific_results": false,
+      "model_sha256_unchanged": true
+    }
+  }
+}

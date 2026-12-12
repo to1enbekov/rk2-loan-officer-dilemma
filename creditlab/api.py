@@ -8,18 +8,22 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 import joblib
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, ConfigDict, Field
 
 from creditlab.data import ROOT, FEATURES, NUM, sha256
+from creditlab.showcase import router as showcase_router
 
 app = FastAPI(
     title="The Loan Officer's Dilemma",
     version="1.0.0",
     description="Historical benchmark demo. Human review required; no lending use.",
 )
+app.include_router(showcase_router)
+app.mount("/defense", StaticFiles(directory=ROOT / "showcase", html=True), name="defense")
 
 
 class Applicant(BaseModel):
@@ -127,6 +131,7 @@ def demo():
 <title>Loan Officer Lab</title><style>body{font:16px system-ui;background:#f4f6f8;color:#163047;max-width:1000px;margin:40px auto;padding:0 24px}h1{font-size:34px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}label{display:flex;flex-direction:column;gap:6px}input,select,button{font:inherit;padding:10px;border:1px solid #a9bac8;border-radius:6px}button{background:#176977;color:white;cursor:pointer}pre{white-space:pre-wrap;background:white;padding:20px;border-radius:8px}.note{border-left:4px solid #b36b2c;padding:14px;background:#fff5e8}a{color:#176977}</style>
 <h1>The Loan Officer's Dilemma</h1><p>Variant 5, Қанатбек Нұрдос Сатжанұлы</p>
 <p class="note">Educational demo using historical German Credit codes. Every result requires human review. This score must not be used to decide real loans. Amounts are historical DM. Category meanings are in data/raw/german.doc.</p>
+<p><a href="/defense/">Защита: объяснение, результаты и готовый показ</a></p>
 <p><a href="/docs">API documentation</a> &nbsp; <a href="/health">Model health</a></p><form id="f">"""
         + "".join(controls)
         + """<button type="submit">Score example</button></form><h2>Result</h2><pre id="result" aria-live="polite">Submit an example to inspect the model output.</pre>

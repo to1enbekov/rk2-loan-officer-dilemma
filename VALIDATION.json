@@ -3,7 +3,7 @@
   "timezone": "Asia/Qyzylorda",
   "experiment": "PASS: full training pipeline executed, five seeds, 137.7 seconds in recorded run",
   "notebook": "PASS: 15 cells, 7 code cells executed, no error outputs",
-  "pytest": "PASS: 14 tests",
+  "pytest": "PASS: 17 tests (14 original + 3 defense showcase tests)",
   "ruff": "PASS: creditlab, tests and scripts",
   "pdf_pages": {
     "report": 8,
@@ -36,5 +36,18 @@
     "gmm_bootstrap_nonconverged": 2,
     "interpretation": "Retained and disclosed in report; GMM is unstable and not the scoring model."
   },
-  "browser_console": "Only missing favicon (404); no functional form errors"
+  "browser_console": "Only missing favicon (404); no functional form errors",
+  "defense_showcase": {
+    "path": "/defense/",
+    "checks": [
+      "live prediction displayed 0.888",
+      "invalid negative amount returned 422",
+      "seed-11 drift reproduced recorded CSV",
+      "live health displayed",
+      "19 local material links returned 200",
+      "one-click launcher readiness path passed"
+    ],
+    "changed_scientific_results": false,
+    "model_sha256_unchanged": true
+  }
 }

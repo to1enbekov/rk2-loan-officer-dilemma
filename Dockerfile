@@ -4,6 +4,7 @@ COPY requirements-runtime.txt .
 RUN pip install --no-cache-dir -r requirements-runtime.txt
 COPY creditlab ./creditlab
 COPY models/credit_model.joblib ./models/credit_model.joblib
+COPY showcase ./showcase
 RUN useradd --create-home demo
 USER demo
 EXPOSE 8000

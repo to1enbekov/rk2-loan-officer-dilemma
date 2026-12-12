@@ -1,5 +1,9 @@
 RK2 — вариант 5 — Қанатбек Нұрдос Сатжанұлы
 
+Готовый показ: START_DEFENSE.cmd или http://127.0.0.1:8000/defense/
+Подробный порядок: SHOW_ORDER_RU.txt. Страница включает объяснение, результаты,
+живой прогноз, проверки ошибок, дрейф и ссылки на все материалы.
+
 1. reports/RK2_Report.pdf — основной отчёт на английском, ровно 8 страниц.
 2. reports/Model_Card.pdf — Model Card на одной странице.
 3. reports/Defense_Guide_RU_EN.pdf — подготовка к защите:
@@ -16,7 +20,7 @@ GitHub: https://github.com/to1enbekov/rk2-loan-officer-dilemma
 
 Демо сейчас доступно на http://127.0.0.1:8000, пока работает запущенный контейнер.
 Повторный запуск и установка описаны в README.md. Windows: start_demo.ps1.
-Остановить запущенное при подготовке демо: docker stop rk2-loan-officer-demo
+Остановить текущий показ: docker stop rk2-defense-demo
 
 Проверено: пять seeds, все эксперименты, 14 pytest-тестов, lint, notebook,
 Docker build, API и отправка формы в браузере. GitHub Actions прошёл

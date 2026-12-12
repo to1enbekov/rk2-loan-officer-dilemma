@@ -13,6 +13,10 @@ probability of default.
 
 ## Start here
 
+- **Ready defense:** run `START_DEFENSE.cmd`, or open http://127.0.0.1:8000/defense/ when the service is running.
+- `SHOW_ORDER_RU.txt`: Russian explanation of the show order and key claims.
+- The defense page contains measured tables, speaker notes, offline notebook/PDFs, a live score, invalid-input examples and a reproducible drift demonstration. It does not retrain models.
+
 - `reports/RK2_Report.pdf`: eight-page English report, including the case study and 2030 essay.
 - `reports/Model_Card.pdf`: one-page Model Card.
 - `reports/Defense_Guide_RU_EN.pdf`: English opening speech, Russian explanation, viva questions and demo script.
@@ -41,6 +45,7 @@ Do not load joblib or PyTorch files received from untrusted sources.
 .\.venv\Scripts\python -m creditlab.experiment
 .\.venv\Scripts\python scripts/build_deliverables.py
 .\.venv\Scripts\python scripts/build_notebook.py
+.\.venv\Scripts\python scripts/build_showcase.py
 ```
 
 The first command trains every VAE/GAN and regenerates empirical tables and
@@ -84,6 +89,11 @@ For a light install use `requirements-runtime.txt` rather than all research depe
 Open http://127.0.0.1:8000 for the form, http://127.0.0.1:8000/docs for OpenAPI,
 and http://127.0.0.1:8000/health for model version and artifact hash. On Windows
 `start_demo.ps1` creates a runtime environment if needed and starts this server.
+For the prepared defense view, `START_DEFENSE.cmd` checks the service and starts
+the dedicated `rk2-defense-demo` container (or a Python runtime when Docker is
+unavailable). On this handover machine the new container replaces the old live
+demo on port 8000; the old container was stopped and retained. Stop the active
+showcase with `docker stop rk2-defense-demo`.
 Category codes are explained in the original dictionary. No inputs are saved.
 The response always requires human review and reports linear contributions to
 log-odds relative to zero encoded features; these are not causal explanations.
@@ -144,6 +154,8 @@ is required. `mlflow-skinny` provides the tracking API; install full `mlflow` in
 a separate environment if a tracking UI/server is desired.
 
 GitHub Actions runs Ruff, pytest, a Docker build and container health smoke test.
+The original model/API suite has 14 cases; three additional defense-view tests
+check material availability and exact reproduction of the seed-11 drift result.
 CI does not rerun neural training, certify fairness/privacy, validate actual bank
 data or prove legal compliance. `VALIDATION.json` records observed local checks;
 configured GitHub Actions must not be confused with an observed remote CI run.
